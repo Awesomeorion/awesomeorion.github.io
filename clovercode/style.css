@@ -252,11 +252,21 @@ button {
     background:#24292f;
     animation-delay:-1.4s;
 }
+
+/* ai helped me with this vv */
 @keyframes orb-float {
-    0%, 100% { translate:0 0; }
-    25% { translate:calc(var(--drift-x) * .55) calc(var(--drift-y) * .6); }
-    50% { translate:var(--drift-x) var(--drift-y); }
-    75% { translate:calc(var(--drift-x) * -.4) calc(var(--drift-y) * .4); }
+    0%, 100% { 
+        translate:0; 
+    }
+    25% { 
+        translate:calc(var(--drift-x) * .55) calc(var(--drift-y) * .6); 
+    }
+    50% { 
+        translate:var(--drift-x) var(--drift-y); 
+    }
+    75% { 
+        translate:calc(var(--drift-x) * -.4) calc(var(--drift-y) * .4);
+    }
 }
 .content .btn {
     width:170px;
