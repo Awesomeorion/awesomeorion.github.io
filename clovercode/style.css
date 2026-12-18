@@ -76,6 +76,12 @@ button {
     flex-direction:column;
     background: linear-gradient(to bottom,rgba(0, 163, 131, 0.2) 15%,rgba(0,0,0,0.9)),url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fthumbnails%2F071%2F040%2F215%2Fsmall_2x%2Fgreen-clovers-shining-under-soft-light-in-a-tranquil-forest-setting-during-early-morning-hours-free-photo.jpeg&f=1&nofb=1&ipt=03caea942df2ad3c787bde692b48c3c4a778be5c0959a98a9ffa9d1c34073049&ipo=images&kp=1") no-repeat center/cover;
 }
+#hero-bg {
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
 .stats-section {
     position:relative;
     height:150px;
@@ -168,6 +174,7 @@ button {
 .content {
     width:80%;
     max-width: 800px;
+    z-index:1;
 }
 .content h1 {
     font-size: clamp(3rem, 5vw, 4rem);
@@ -182,6 +189,74 @@ button {
     align-items: center;
     gap: 16px;
     justify-content: center;
+}
+.orbs {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+.orb {
+    position:absolute;
+    width:75px;
+    aspect-ratio:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    border:1px solid rgba(255, 255, 255, .45);
+    border-radius:50%;
+    color:#fff;
+    text-decoration:none;
+    font-size:.72rem;
+    font-weight:600;
+    box-shadow:0 8px 24px rgba(0, 0, 0, .28), inset 0 1px 8px rgba(255, 255, 255, .22);
+    animation:orb-float 20s ease-in-out infinite;
+    transition:transform .2s ease, box-shadow .2s ease;
+    pointer-events:auto;
+}
+.orb:hover {
+    transform:scale(1.05);
+    box-shadow:0 12px 30px rgba(0, 0, 0, .35), inset 0 1px 8px rgba(255, 255, 255, .3);
+}
+.orb:focus-visible {
+    outline:3px solid #fff;
+    outline-offset:4px;
+}
+.orb img {
+    display:block;
+    width:34px;
+    height:34px;
+}
+.discord {
+    left:10%;
+    top:27%;
+    --drift-x:40px;
+    --drift-y:-30px;
+    background: #5865f2;
+    animation-delay:-.8s;
+}
+.khan {
+    left:5%;
+    top:63%;
+    --drift-x:-30px;
+    --drift-y:-40px;
+    background: #69cf9b;
+    animation-delay:-2.1s;
+}
+.github {
+    right:8%;
+    top:43%;
+    --drift-x:30px;
+    --drift-y:-40px;
+    background:#24292f;
+    animation-delay:-1.4s;
+}
+@keyframes orb-float {
+    0%, 100% { translate:0 0; }
+    25% { translate:calc(var(--drift-x) * .55) calc(var(--drift-y) * .6); }
+    50% { translate:var(--drift-x) var(--drift-y); }
+    75% { translate:calc(var(--drift-x) * -.4) calc(var(--drift-y) * .4); }
 }
 .content .btn {
     width:170px;
@@ -299,8 +374,14 @@ section:has(.page-changers) {
         padding:5svh 10vw;
     }
 }
+@media (max-width: 768px) {
+    .orbs {
+        display:none;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
-    .logo {
+    .logo, .orb {
         animation:none;
     }
+    .orb { transition:none; }
 }
