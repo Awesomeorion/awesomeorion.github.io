@@ -1,416 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="style.css">
-        <style>@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Zen+Dots&display=swap');
-
-:root {
-    color: #092328;
-    font-synthesis: none;
-    text-rendering: optimizelegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-optical-sizing: auto;
-    --ink: #092328;
-    --muted: #58716c;
-    --primary: #2a835f;
-    --primary-hover: #12544f;
-    --mint: #8bbb92;
-    --border: #dce8e0;
-    --surface: #fff;
-    background: #f4f8f5;
-    font-family: Segoe UI,Arial,sans-serif;
-    font-weight: 400;
-}
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-body {
-    background: var(--background);
-    color: var(--ink);
-    font-family: Segoe UI,Arial,sans-serif;
-    font-weight: 400;
-}
-button {
-    font-family:"Google Sans Flex",Arial,sans-serif;
-    font-weight: 400;
-}
-.btn {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:46px;
-    padding:0 22px;
-    border:1px solid transparent;
-    border-radius:8px;
-    font-size:1rem;
-    font-weight:600;
-    line-height:1;
-    cursor:pointer;
-    transition:.2s ease;
-}
-.btn:focus-visible {
-    outline:3px solid var(--mint);
-    outline-offset:3px;
-}
-section.dark {
-    background: rgba(22, 24, 30, 0.9);
-}
-.logo {
-    font-family: 'Zen Dots', cursive;
-    text-transform: lowercase;
-    animation:logo-glow 3.5s ease-in-out infinite alternate;
-}
-@keyframes logo-glow {
-    from {
-        text-shadow:0 0 4px rgba(139, 187, 146, .2);
-    }
-    to {
-        text-shadow:0 0 18px rgba(139, 187, 146, .7);
-    }
-}
-.hero {
-    width:100%;
-    height:100svh;
-    position:relative;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    flex-direction:column;
-    background: linear-gradient(to bottom,rgba(0, 163, 131, 0.2) 15%,rgba(0,0,0,0.9)),url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Fpremium-photo%2Fempty-black-color-studio-room-background-product-display_198067-49542.jpg&f=1&nofb=1&ipt=ee1f2773e5a4c8840108129400402f09e6107fdfee566aa105870e972a9a1a56&ipo=images") no-repeat center/cover;
-}
-.stats-section {
-    position:relative;
-    height:150px;
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-    color:#fff;
-    z-index:1;
-    background:linear-gradient(135deg, var(--ink),var(--primary));
-    padding: 0 20px;
-}
-.stats-section div {
-    text-align:center;
-}
-.stats-section div h2 {
-    font-size:clamp(2rem, 5vw, 3rem);
-    margin-bottom:4px;
-    margin-left:8px;
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
-}
-.editor-preview {
-    padding:8svh 5vw;
-}
-.editor-preview .header, .explore-header {
-    margin-bottom:5svh;
-    text-align:center;
-}
-.editor-preview .header h2, .explore-header h2 {
-    margin-bottom:5px;
-    color:var(--ink);
-    font-family:"Google Sans Flex",Arial,sans-serif;
-    font-size:clamp(1.7rem, 3vw, 2.1rem);
-}
-.editor-preview .header p {
-    color:var(--muted);
-}
-section:has(.explore-header) {
-    padding:5svh 20px;
-    background: linear-gradient(to bottom,rgba(0, 163, 131, 0.2) 15%,rgba(0,0,0,0.9)),url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Fpremium-photo%2Fempty-black-color-studio-room-background-product-display_198067-49542.jpg&f=1&nofb=1&ipt=ee1f2773e5a4c8840108129400402f09e6107fdfee566aa105870e972a9a1a56&ipo=images") no-repeat center/cover;
-}
-.explore-header {
-    margin:5svh 0;
-    text-align:center;
-}
-.explore-header h2 {
-    color:#fff;
-}
-.explore-header p {
-    color:rgba(255, 255, 255, 0.8);
-    margin-bottom: 20px;
-}
-.editor-preview .editor {
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    border:1px solid #33413c;
-    background:#111513;
-    box-shadow:0 10px 40px rgba(0, 0, 0, 0.3);
-}
-.editor-pane {
-    border-right:1px solid #33413c;
-}
-.editor-pane, .output-pane {
-    width:100%;
-    height:50%;
-}
-#code-editor {
-    width:100%;
-    height:500px;
-    font-size:15px;
-}
-#code-preview-frame {
-    display:block;
-    width:100%;
-    height:100%;
-    border:0;
-    background:#dfdfdf;
-}
-@media (min-width: 768px) {
-    .editor-preview .editor {
-        flex-direction:row;
-    }
-    .editor-pane, .output-pane {
-        height:100%;
-        width:50%;
-    }
-    .stats-section {
-        margin: 50px auto 0 auto;
-        width: 80%;
-        padding:0 5vw;
-        height:200px;
-        border-radius: 14px;
-    }
-    #code-preview-frame {
-        height:500px;
-    }
-}
-.content {
-    width:80%;
-    max-width: 800px;
-}
-.content h1 {
-    font-size: clamp(3rem, 5vw, 4rem);
-    margin-bottom: 1rem;
-}
-.content p {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    margin-bottom: 2rem;
-}
-.content .buttons {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    justify-content: center;
-}
-.content .btn {
-    width:170px;
-}
-.content .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    box-shadow:0 4px 12px rgba(0, 0, 0, .2);
-}
-.content .btn-primary:hover {
-    background:var(--primary-hover);
-    box-shadow:0 6px 16px rgba(0, 0, 0, .28);
-    transform:translateY(-2px);
-}
-.content .btn-secondary {
-    border-width: 2px;
-    border-color:rgba(255, 255, 255, .2);
-    background:rgba(255, 255, 255, .1);
-    color:#fff;
-}
-.content .btn-secondary:hover {
-    background:var(--ink);
-    transform:translateY(-2px);
-}
-.page-changers {
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-    width: 80%;
-    margin:50px auto
-}
-.page-changers div {
-    background: var(--surface);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    justify-content:center;
-    padding: 40px 30px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.page-changers div:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
-}
-.page-changers h2 {
-    margin-bottom: 8px;
-    font-family: "Google Sans Flex", Arial, sans-serif;
-}
-.page-changers button {
-    padding:14px 40px;
-    width: 90%;
-    background:var(--surface);
-    color:var(--primary-hover);
-    border: 1px solid var(--border);
-    margin-top: 16px;
-    transition: 0.2s;
-    cursor:pointer;
-    border-radius: 6px;
-} 
-.page-changers button:hover {
-    border-color:var(--primary);
-    background:rgba(249, 255, 251, 0.4);
-}
-@media (prefers-reduced-motion: reduce) {
-    .logo {
-        animation:none;
-    }
-}
-@media (max-width: 700px) {
-    .editor-preview {
-        width:92%;
-    }
-    .editor-pane {
-        border-right:0;
-        border-bottom:1px solid #33413c;
-    }
-    #code-editor {
-        height:280px;
-    }
-    #code-preview-frame {
-        height:280px;
-    }
-}</style>
-    </head>
-    <body>
-        <header class="hero">
-            <div class="content">
-                <h1 class="logo">NullSpace</h1>
-                <p>A fresh home for the Khan Academy computer science community, with hands-on projects, peer learning, and a community that keeps creating together.</p>
-                <div class="buttons">
-                    <button class="btn btn-secondary" onclick="location.href='login.html'">Log in</button>
-                    or
-                    <button class="btn btn-primary" onclick="location.href='login.html'">Sign Up</button>
-                </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 " />
+    <title>Home | Embody Hockey</title> 
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Material+Icons&display=swap'>
+    <link rel="icon" sizes="192x192" href="https://static.wixstatic.com/media/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png" type="image/png">
+    <link rel="stylesheet" href="./index.css">
+  </head>
+  <body>
+    <nav class="topnav">
+        <div class="js-links">
+            <div class="cart-icon">
+                <span class="material-icons">
+                    shopping_bag
+                </span>
+                <div class="items-num">0</div>
+            </div>
+            <div class="account-icon">
+                <span class="material-icons">
+                    account_circle
+                </span>
+            </div> 
+        </div>
+          <div class="logo">
+            <a href="#home">
+                <img src="https://static.wixstatic.com/media/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png" alt="embody hockey logo"/>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <span class="material-icons navOpen"  onclick="openNav()">menu</span>
+      </nav>
+      <nav id="mySidenav" class="sidenav">
+            <a href="#home">
+                <img class="logo" alt="embody hockey logo" src="https://static.wixstatic.com/media/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/170672_95ea8637ec984e0185b6a933625cdddb%7Emv2.png"/>
+            </a>
+                <span class="material-icons closeNav" onclick="closeNav()">close</span>
+            <ul>
+                <a href="#">
+                <li class="btn">
+                    <span class="material-icons">home</span>
+                    <p>Home</p>
+                </li>
+                </a>
+                
+                <a href="#">
+                <li class="btn">
+                    <span class="material-icons">quiz</span>
+                    <p>About</p>
+                </li>
+                </a>
+                
+                <a href="#">
+                <li class="btn">
+                    <span class="material-icons">sports_hockey</span>
+                    <p>Programs</p>
+                </li>
+                </a>
+        
+                <a href="#">
+                <li class="btn">
+                    <span class="material-icons">call</span>
+                    <p>Contact</p>
+                </li>
+                </a>
+            </ul>
+      </nav>
+      <main>
+        <header>
+            <div class="bg-img"></div>
+            <div class="hero-info">
+                <img class="top-img" alt="embody hockey logo" src="https://static.wixstatic.com/media/170672_95ea8637ec984e0185b6a933625cdddb~mv2.png/v1/fill/w_886,h_886,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/170672_95ea8637ec984e0185b6a933625cdddb~mv2.png"/>
+                <p>Elevate Your Game with Embody Hockey! Discover expert training, develop your skills, and embrace the thrill of the ice. Join us and transform your passion into performance!</p>
+                <button class="ripple-button">Get Started</button>
             </div>
         </header>
-        <div class="stats-section">
-            <div>
-                <h2>500+</h2>
-                <p>Projects</p>
+    </main>
+    <div class="main">
+        <div class="grid-item motto-img side-img"></div>
+        <div class="grid-item about">
+            <div class="item-inner">
+                <h1>About Us</h1>
+                <p>
+                    Welcome to Embody Hockey,
+
+    Nashville's Fastest Growing Hockey Development Program.
+
+    Embody Hockey is a hockey development program founded by retired professional hockey player and development coach, Jake Flegel. With a six-year professional career and over 15 years of experience coaching at ...</p>
+                <a class="btn">Read More</a>
             </div>
-            <div>
-                <h2>99,000+</h2>
-                <p>Lines of Code</p>
-            </div>
-            <div>
-                <h2>100+</h2>
-                <p>Users</p>
+        </div>      
+        <div class="grid-item left contact">
+            <div class="item-inner">
+                <h1>Contact Us</h1>
+                <p>We’d love to hear from you! If you have questions about our programs or need assistance, please reach out using the contact form below, or connect with us via email or phone. Our team is here to help and will respond promptly. Thank you for your interest in Embody Hockey—let’s hit the ice together!</p>
+                <a class="btn">Contact Us</a>
             </div>
         </div>
-        <section class="editor-preview">
-            <div class="header">
-                <h2 id="editor-preview-title">A Quality Code Editor, At Your Fingertips</h2>
-                <p>Use NullSpace's code editor to write and preview HTML, CSS, and JavaScript in real-time.</p>
+        <div class="grid-item about-img side-img"></div>
+        <div class="grid-item project-img side-img"></div>
+        <div class="grid-item programs">
+            <div class="item-inner">
+                <h1>Programs</h1>
+                <p>At Embody Hockey, we offer a comprehensive range of training programs designed to elevate players of all ages and skill levels. Our programs focus on essential aspects of the game, including skill development, tactical understanding, and physical conditioning. Led by experienced coaches with a deep passion for the sport, each session is tailored to meet the unique needs of our players, ensuring they receive personalized attention and guidance.</p>
+                <a class="btn">Browse Programs</a>
             </div>
-            <div class="editor">
-                <div class="editor-pane">
-                    <div id="code-editor" aria-label="HTML code editor"></div>
-                </div>
-                <div class="output-pane">
-                    <iframe id="code-preview-frame" title="Rendered HTML preview" sandbox></iframe>
-                </div>
-            </div>
-        </section>
-        <section class="dark">
-            <div class="explore-header">
-                <h2>Discover our community</h2>
-                <p>Explore what other learners are creating, find inspiration in their projects, and get to know the people sharing ideas on NullSpace.</p>
-            </div>
-            <div class="page-changers">
-                <div>
-                    <h2>Explore user-made projects</h2>
-                    <p>Discover and contribute to projects created by the community.</p>
-                    <button>Browse Projects</button>
-                </div>
-                <div>
-                    <h2>Contribute your knowledge</h2>
-                    <p>Share your knowledge and help others learn.</p>
-                    <button>Create Program</button>
-                </div>
-                <div>
-                    <h2>Preserve the community</h2>
-                    <p>Help keep open computer science resources available for everyone.</p>
-                    <button>Learn More</button>
-                </div>
-                <div>
-                    <h2>Explore user-made projects</h2>
-                    <p>Discover and contribute to projects created by the community.</p>
-                    <button>Browse Projects</button>
-                </div>
-                <div>
-                    <h2>Contribute your knowledge</h2>
-                    <p>Share your knowledge and help others learn.</p>
-                    <button>Create Program</button>
-                </div>
-                <div>
-                    <h2>Preserve the community</h2>
-                    <p>Help keep open computer science resources available for everyone.</p>
-                    <button>Learn More</button>
-                </div>
-            </div>
-        </section>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/ace.min.js"></script>
-        <script type="text/javascript">
-            ace.config.set("basePath", "https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/");
-            const editor = ace.edit("code-editor");
-            editor.setTheme("ace/theme/monokai");
-            editor.session.setMode("ace/mode/html");
-            editor.setOptions({
-                fontSize: "15px",
-                showPrintMargin: false,
-                tabSize: 2,
-                useSoftTabs: true,
-                wrap: true,
-            });
-            editor.setValue(`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <style>
-    body {
-      background: rgba(20, 20, 20);
-      padding: 10px 20px;
-    }
-    h1 { 
-        color: gold 
-    }
-    p { 
-        color: #fff;
-        line-height: 1.5; 
-    }
-  </style>
-</head>
-<body>
-    <h1>Hello, world!</h1>
-    <p>This is a live preview</p>
-</body>
-</html>`, -1);
+        </div>
+    </div>
 
-            const previewFrame = document.getElementById("code-preview-frame");
-            const renderPreview = () => {
-                const policy = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\">";
-                previewFrame.srcdoc = "<!doctype html>" + policy + editor.getValue();
-            };
-            renderPreview();
-            editor.session.on("change", renderPreview);
-        </script>
-    </body>
+    <footer>
+        <div class="info">
+          <br>
+          <!-- Logo Image -->
+          <img style="width:150px;" src="https://static.wixstatic.com/media/170672_95ea8637ec984e0185b6a933625cdddb~mv2.png/v1/fill/w_886,h_886,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/170672_95ea8637ec984e0185b6a933625cdddb~mv2.png" alt="Embody Hockey Logo" />
+          
+          <!-- Description of the company -->
+          <p class="description">
+            Elevate Your Game with Embody Hockey! Discover expert training, develop your skills, and embrace the thrill of the ice. Join us and transform your passion into performance!
+          </p>
+          <br/>
+          
+          <!-- Copyright Information -->
+          <p style="font-size:0.7rem; line-height:15px">
+            <span class="material-icons" style="font-size: 0.6rem;padding-right: 3px;">copyright</span>
+            2025 Embody Hockey. All Rights Reserved.<br />
+            A digital product by
+            <a href="https://www.khanacademy.org/profile/kaid_1141658061792924357651232" aria-label="Visit AwesomeOrion.KA's profile on Khan Academy">AwesomeOrion.KA</a>
+          </p>
+          <div class="social-media">
+            <a data-testid="linkElement" href="https://www.instagram.com/embodyhockey/" target="_blank" rel="noreferrer noopener" class="oRtuWN" aria-label="Instagram"><wow-image id="img_0_comp-k9nqb0mb" class="HlRz5e YaS0jR" data-image-info="{&quot;containerId&quot;:&quot;dataItem-ljlyya43-comp-k9nqb0mb&quot;,&quot;displayMode&quot;:&quot;fill&quot;,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;imageData&quot;:{&quot;width&quot;:201,&quot;height&quot;:201,&quot;uri&quot;:&quot;11062b_55e4be1e75564866b6c28290f9a9d271~mv2.png&quot;,&quot;name&quot;:&quot;&quot;,&quot;displayMode&quot;:&quot;fill&quot;}}" data-motion-part="BG_IMG dataItem-ljlyya43-comp-k9nqb0mb" data-bg-effect-name="" data-has-ssr-src="" style="--wix-img-max-width:max(201px, 100%)"><img alt="Instagram" data-ssr-src-done="true" fetchpriority="high" src="https://static.wixstatic.com/media/11062b_55e4be1e75564866b6c28290f9a9d271~mv2.png/v1/fill/w_36,h_36,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_55e4be1e75564866b6c28290f9a9d271~mv2.png" style="width: 20px; height: 20px; object-fit: cover;"></wow-image></a>
+            <a data-testid="linkElement" href="https://www.facebook.com/groups/1294312327837254" target="_blank" rel="noreferrer noopener" class="oRtuWN" aria-label="Facebook"><wow-image id="img_1_comp-k9nqb0mb" class="HlRz5e YaS0jR" data-image-info="{&quot;containerId&quot;:&quot;dataItem-lgdvx4wr-comp-k9nqb0mb&quot;,&quot;displayMode&quot;:&quot;fill&quot;,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;imageData&quot;:{&quot;width&quot;:201,&quot;height&quot;:201,&quot;uri&quot;:&quot;11062b_2381e8a6e7444f4f902e7b649aa3f0ac~mv2.png&quot;,&quot;name&quot;:&quot;Facebook&quot;,&quot;displayMode&quot;:&quot;fill&quot;}}" data-motion-part="BG_IMG dataItem-lgdvx4wr-comp-k9nqb0mb" data-bg-effect-name="" data-has-ssr-src="" style="--wix-img-max-width:max(201px, 100%)"><img alt="Facebook" data-ssr-src-done="true" fetchpriority="high" src="https://static.wixstatic.com/media/11062b_2381e8a6e7444f4f902e7b649aa3f0ac~mv2.png/v1/fill/w_36,h_36,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Facebook.png" style="width: 20px; height: 20px; object-fit: cover;"></wow-image></a>
+            <a data-testid="linkElement" href="https://twitter.com/EmbodyHockey" target="_blank" rel="noreferrer noopener" class="oRtuWN" aria-label="Twitter"><wow-image id="img_2_comp-k9nqb0mb" class="HlRz5e YaS0jR" data-image-info="{&quot;containerId&quot;:&quot;dataItem-lgdvx4wx-comp-k9nqb0mb&quot;,&quot;displayMode&quot;:&quot;fill&quot;,&quot;encoding&quot;:&quot;AVIF&quot;,&quot;imageData&quot;:{&quot;width&quot;:201,&quot;height&quot;:201,&quot;uri&quot;:&quot;11062b_e9b4e9522d3c4de3a8a652c7f13af3ef~mv2.png&quot;,&quot;name&quot;:&quot;Twitter&quot;,&quot;displayMode&quot;:&quot;fill&quot;}}" data-motion-part="BG_IMG dataItem-lgdvx4wx-comp-k9nqb0mb" data-bg-effect-name="" data-has-ssr-src="" style="--wix-img-max-width:max(201px, 100%)"><img alt="Twitter" data-ssr-src-done="true" fetchpriority="high" src="https://static.wixstatic.com/media/11062b_e9b4e9522d3c4de3a8a652c7f13af3ef~mv2.png/v1/fill/w_36,h_36,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Twitter.png" style="width: 20px; height: 20px; object-fit: cover;"></wow-image></a>
+        </div>
+        </div>
+      </footer>
+      <div id="overlay" onclick="closeNav()"></div>
+    <script src="./index.js"></script>
+  </body>
 </html>
