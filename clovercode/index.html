@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="hero">
+            <div class="content">
+                <h1 class="logo">clovercode</h1>
+                <p>A fresh home for the Khan Academy computer science community, with hands-on projects, peer learning, and a community that keeps creating together.</p>
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="location.href='login.html'">Log in</button>
+                    or
+                    <button class="btn btn-primary" onclick="location.href='login.html'">Sign Up</button>
+                </div>
+            </div>
+        </header>
+        <section class="editor-preview">
+            <div class="header">
+                <h2 id="editor-preview-title">A Quality Code Editor, At Your Fingertips</h2>
+                <p>Use clovercode's code editor to write and preview HTML, CSS, and JavaScript in real-time.</p>
+            </div>
+            <div class="editor">
+                <div class="editor-pane">
+                    <div id="code-editor" aria-label="HTML code editor"></div>
+                </div>
+                <div class="output-pane">
+                    <iframe id="code-preview-frame" title="Rendered HTML preview" sandbox></iframe>
+                </div>
+            </div>
+        </section>
+        <br/>
+        <div class="stats-section">
+            <div>
+                <h2>500+</h2>
+                <p>Projects</p>
+            </div>
+            <div>
+                <h2>99,000+</h2>
+                <p>Lines of Code</p>
+            </div>
+            <div>
+                <h2>100+</h2>
+                <p>Users</p>
+            </div>
+        </div>
+        <br/>
+        <br/>
+        <section class="dark">
+            <div class="explore-header">
+                <h2>Discover our community</h2>
+                <p>Explore what other learners are creating, find inspiration in their projects, and get to know the people sharing ideas on clovercode.</p>
+            </div>
+            <div class="page-changers">
+                <div>
+                    <h2>Explore user-made projects</h2>
+                    <p>Discover and contribute to projects created by the community.</p>
+                    <button>Browse Projects</button>
+                </div>
+                <div>
+                    <h2>Contribute your knowledge</h2>
+                    <p>Share your knowledge and help others learn.</p>
+                    <button>Create Program</button>
+                </div>
+                <div>
+                    <h2>Preserve the community</h2>
+                    <p>Help keep open computer science resources available for everyone.</p>
+                    <button>Learn More</button>
+                </div>
+                <div>
+                    <h2>Explore user-made projects</h2>
+                    <p>Discover and contribute to projects created by the community.</p>
+                    <button>Browse Projects</button>
+                </div>
+                <div>
+                    <h2>Contribute your knowledge</h2>
+                    <p>Share your knowledge and help others learn.</p>
+                    <button>Create Program</button>
+                </div>
+                <div>
+                    <h2>Preserve the community</h2>
+                    <p>Help keep open computer science resources available for everyone.</p>
+                    <button>Learn More</button>
+                </div>
+            </div>
+        </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/ace.min.js"></script>
+        <script type="text/javascript">
+            ace.config.set("basePath", "https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/");
+            const editor = ace.edit("code-editor");
+            editor.setTheme("ace/theme/monokai");
+            editor.session.setMode("ace/mode/html");
+            editor.setOptions({
+                fontSize: "15px",
+                showPrintMargin: false,
+                tabSize: 2,
+                useSoftTabs: true,
+                wrap: true,
+            });
+            editor.setValue(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      background: rgba(20, 20, 20);
+      padding: 10px 20px;
+    }
+    h1 { 
+        color: gold 
+    }
+    p { 
+        color: #fff;
+        line-height: 1.5; 
+    }
+  </style>
+</head>
+<body>
+    <h1>Hello, world!</h1>
+    <p>This is a live preview</p>
+</body>
+</html>`, -1);
+
+            const previewFrame = document.getElementById("code-preview-frame");
+            const renderPreview = () => {
+                const policy = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\">";
+                previewFrame.srcdoc = "<!doctype html>" + policy + editor.getValue();
+            };
+            renderPreview();
+            editor.session.on("change", renderPreview);
+        </script>
+    </body>
+</html>
