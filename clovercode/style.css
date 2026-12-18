@@ -190,6 +190,8 @@ button {
     gap: 16px;
     justify-content: center;
 }
+
+/* ai helped with the orb css */
 .orbs {
     position:absolute;
     inset:0;
@@ -252,8 +254,6 @@ button {
     background:#24292f;
     animation-delay:-1.4s;
 }
-
-/* ai helped me with this vv */
 @keyframes orb-float {
     0%, 100% { 
         translate:0; 
