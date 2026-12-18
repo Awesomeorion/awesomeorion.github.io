@@ -351,6 +351,9 @@ section:has(.page-changers) {
 }
 
 @media (min-width: 768px) {
+    #code-editor {
+        height:500px;
+    }
     .editor-preview {
         padding:8svh 14vw 0 14vw;
     }
@@ -378,10 +381,4 @@ section:has(.page-changers) {
     .orbs {
         display:none;
     }
-}
-@media (prefers-reduced-motion: reduce) {
-    .logo, .orb {
-        animation:none;
-    }
-    .orb { transition:none; }
 }
