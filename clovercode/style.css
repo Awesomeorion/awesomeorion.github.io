@@ -27,7 +27,7 @@ html {
     overflow-x:clip;
 }
 body {
-    background: var(--background);
+    background: #f4f8f5;;
     color: var(--ink);
     font-family: Segoe UI,Arial,sans-serif;
     font-weight: 400;
@@ -71,7 +71,7 @@ button {
 }
 .hero {
     width:100%;
-    height:100svh;
+    height:calc(100svh + 21px);
     position:relative;
     color:#fff;
     display:flex;
@@ -118,17 +118,26 @@ button {
 .editor-preview {
     position:relative;
     padding:8svh 5vw;
-    background:linear-gradient(to bottom,rgba(251, 255, 0, 0.1),transparent 10%,transparent 90%,rgba(251, 255, 0, 0.1));
+    isolation:isolate;
 }
-.editor-preview::before {
+.editor-preview::before,
+.editor-preview::after {
     position:absolute;
     content:"";
-    z-index:0;
-    width:110vw;
-    height:calc(100%);
-    top:0;
-    left:-5vw;
-    /* box-shadow: inset 0 0 50px 1px rgba(0, 111, 89, 0.6); */
+    z-index:-1;
+    left:0;
+    width:100%;
+    height:22px;
+    background:#f4f8f5;;
+    pointer-events:none;
+}
+.editor-preview::before {
+    top:-22px;
+    clip-path:polygon(0 100%, 0 40%, 4% 82%, 11% 18%, 16% 65%, 23% 28%, 27% 91%, 34% 34%, 41% 70%, 46% 12%, 53% 58%, 58% 24%, 66% 88%, 72% 41%, 77% 72%, 85% 16%, 91% 61%, 96% 25%, 100% 55%, 100% 100%);
+}
+.editor-preview::after {
+    bottom:-22px;
+    clip-path:polygon(0 0, 0 60%, 4% 18%, 11% 82%, 16% 35%, 23% 72%, 27% 9%, 34% 66%, 41% 30%, 46% 88%, 53% 42%, 58% 76%, 66% 12%, 72% 59%, 77% 28%, 85% 84%, 91% 39%, 96% 75%, 100% 45%, 100% 0);
 }
 .editor-preview .header {
     display: flex;
