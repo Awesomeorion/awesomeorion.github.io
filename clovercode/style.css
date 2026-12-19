@@ -516,10 +516,14 @@ section:has(.page-changers) {
 .btn.standard {
     border:1px solid var(--border);
     margin:16px 0 30px;
+    color:var(--ink);
 }
 .btn.standard:hover {
     background:rgba(0,0,0,.08);
     border-color:rgba(0,0,0,0.1);
+}
+.editor-preview .scroll-element > .btn.standard:nth-of-type(2) {
+    display:none;
 }
 
 @keyframes slideIn-left{
@@ -577,6 +581,9 @@ section:has(.page-changers) {
 
 
 @media (min-width: 768px) {
+    .editor-preview .scroll-element > .btn.standard:nth-of-type(2) {
+        display:inline-block;
+    }
     #code-editor {
         height:500px;
     }
