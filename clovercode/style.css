@@ -84,6 +84,15 @@ button {
     padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     background:var(--primary)
 }
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 600px) {
+        .hero {
+            min-height:calc(100svh + 21px);
+            min-height:calc(100dvh + 21px);
+            padding-bottom:calc(env(safe-area-inset-bottom) + 21px);
+        }
+    }
+}
 #hero-bg {
     position:absolute;
     inset:0;
