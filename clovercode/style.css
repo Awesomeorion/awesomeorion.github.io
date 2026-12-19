@@ -14,7 +14,7 @@
     --mint: #8bbb92;
     --border: #dce8e0;
     --surface: #fff;
-    background: var(--primary);
+    background: #f4f8f5;
     font-family: Segoe UI,Arial,sans-serif;
     font-weight: 400;
 }
@@ -25,7 +25,6 @@
 }
 html {
     overflow-x:clip;
-    background:var(--primary);
 }
 body {
     background: #f4f8f5;;
@@ -72,8 +71,7 @@ button {
 }
 .hero {
     width:100%;
-    min-height:100svh;
-    min-height:100dvh;
+    height:100lvh;
     position:relative;
     color:#fff;
     display:flex;
@@ -81,17 +79,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     background:var(--primary)
-}
-@supports (-webkit-touch-callout: none) {
-    @media (max-width: 600px) {
-        .hero {
-            min-height:calc(100svh + 21px);
-            min-height:calc(100dvh + 21px);
-            padding-bottom:calc(env(safe-area-inset-bottom) + 21px);
-        }
-    }
 }
 #hero-bg {
     position:absolute;
