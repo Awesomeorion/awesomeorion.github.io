@@ -263,7 +263,7 @@
             var scrollElements = document.querySelectorAll('.scroll-element');
         
             scrollElements.forEach(function(element) {
-                if (element.getBoundingClientRect().top < window.innerHeight) {
+                if (element.getBoundingClientRect().top < window.innerHeight && !element.classList.contains('scrolled')) {
                     element.classList.add('scrolled');
                 }
             });
