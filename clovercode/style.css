@@ -71,7 +71,7 @@ button {
 }
 .hero {
     width:100%;
-    height:calc(100svh + 21px + 100px);
+    height:calc(100svh + 21px + 200px);
     position:relative;
     color:#fff;
     display:flex;
@@ -79,7 +79,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    padding-bottom: 120px;
+    padding-bottom: 220px;
     background:var(--primary)
 }
 #hero-bg {
@@ -415,7 +415,7 @@ section:has(.page-changers) {
     margin-bottom: 8px;
 }
 .page-changers button {
-    padding:14px 40px;
+    padding:14px 0;
     width: 90%;
     background:var(--surface);
     color:var(--primary-hover);
