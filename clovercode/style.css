@@ -115,7 +115,7 @@ button {
 .editor-preview {
     position:relative;
     padding:8svh 5vw;
-    background:linear-gradient(to bottom,rgba(251, 255, 0, 0.3),transparent 10%,transparent 90%,rgba(251, 255, 0, 0.3));
+    background:linear-gradient(to bottom,rgba(251, 255, 0, 0.1),transparent 10%,transparent 90%,rgba(251, 255, 0, 0.1));
 }
 .editor-preview::before {
     position:absolute;
