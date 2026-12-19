@@ -97,7 +97,7 @@ button {
     background:linear-gradient(135deg, var(--ink),var(--primary));
     margin: 1rem 0;
     width: calc(100% + 5vw);
-    margin-left:-5vw;
+    margin-left:calc(-5vw - 15px);
     padding:0 30px;
     border-radius: 0 100px 100px 0;
     padding-left:5vw;
