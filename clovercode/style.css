@@ -122,22 +122,22 @@ button {
 }
 .editor-preview::before,
 .editor-preview::after {
+    --editor-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%201200%2040' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f8f5' d='M0%200H1200V20C1100%2020%201100%200%201000%200S900%2020%20800%2020S700%200%20600%200S500%2020%20400%2020S300%200%20200%200S100%2020%200%2020Z'/%3E%3C/svg%3E");
     position:absolute;
     content:"";
     z-index:-1;
     left:0;
     width:100%;
     height:22px;
-    background:#f4f8f5;;
+    background:var(--editor-wave) center / 100% 100% no-repeat;
     pointer-events:none;
 }
 .editor-preview::before {
     top:-22px;
-    clip-path:polygon(0 100%, 0 40%, 4% 82%, 11% 18%, 16% 65%, 23% 28%, 27% 91%, 34% 34%, 41% 70%, 46% 12%, 53% 58%, 58% 24%, 66% 88%, 72% 41%, 77% 72%, 85% 16%, 91% 61%, 96% 25%, 100% 55%, 100% 100%);
+    transform:rotate(180deg);
 }
 .editor-preview::after {
     bottom:-22px;
-    clip-path:polygon(0 0, 0 60%, 4% 18%, 11% 82%, 16% 35%, 23% 72%, 27% 9%, 34% 66%, 41% 30%, 46% 88%, 53% 42%, 58% 76%, 66% 12%, 72% 59%, 77% 28%, 85% 84%, 91% 39%, 96% 75%, 100% 45%, 100% 0);
 }
 .editor-preview .header {
     display: flex;
