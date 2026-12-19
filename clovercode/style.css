@@ -71,7 +71,7 @@ button {
 }
 .hero {
     width:100%;
-    height:calc(100svh + 21px + 50px);
+    height:calc(100svh + 21px + 100px);
     position:relative;
     color:#fff;
     display:flex;
@@ -79,7 +79,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    padding-bottom: 50px;
+    padding-bottom: 120px;
     background:var(--primary)
 }
 #hero-bg {
