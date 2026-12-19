@@ -79,7 +79,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    padding-bottom: 121px;
+    padding-bottom: 110px;
     background:var(--primary)
 }
 #hero-bg {
