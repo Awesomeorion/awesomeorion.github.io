@@ -270,6 +270,37 @@
         }
         checkScroll();
         document.addEventListener('scroll', checkScroll);
+
+            new Swiper(".page-slider", {
+    slidesPerView: 1,
+    slidesPerGroup: 1,
+    spaceBetween: 20,
+    speed: 500,
+    loop: true,
+    breakpoints: {
+        600: {
+            slidesPerView: 2,
+            slidesPerGroup: 2,
+        },
+        900: {
+            slidesPerView: 3,
+            slidesPerGroup: 3,
+        },
+    },
+    navigation: {
+        prevEl: ".slider-arrow-prev",
+        nextEl: ".slider-arrow-next",
+    },
+    pagination: {
+        el: ".slider-dots",
+        clickable: true,
+        bulletClass: "slider-dot",
+        bulletActiveClass: "slider-dot-active",
+        renderBullet(index, className) {
+            return `<button type="button" class="${className}" aria-label="Go to slide group ${index + 1}"></button>`;
+        },
+    },
+});
         </script>
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <script src="slider.js"></script>
