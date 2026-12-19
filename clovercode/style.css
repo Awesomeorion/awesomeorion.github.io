@@ -12,9 +12,9 @@
     --primary: #2a835f;
     --primary-hover: #12544f;
     --mint: #8bbb92;
-    --border: #dce8e0;
+    --border: rgba(0,0,0,0.1);
     --surface: #fff;
-    background: #f4f8f5;
+    --background: #f4f8f5;
     font-family: Segoe UI,Arial,sans-serif;
     font-weight: 400;
 }
@@ -28,15 +28,49 @@ html {
     background:var(--primary);
 }
 body {
-    background: #f4f8f5;;
+    background: var(--background);
     color: var(--ink);
-    font-family: Segoe UI,Arial,sans-serif;
+    font-family: "Google Sans Flex",Arial,sans-serif;
     font-weight: 400;
     overflow-x: hidden;
 }
 button {
     font-family:"Google Sans Flex",Arial,sans-serif;
     font-weight: 400;
+}
+nav {
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+    height:60px;
+    background-color: var(--bac);
+}
+nav h2 {
+    font-family: 'Zen Dots', cursive;
+    text-transform: lowercase;
+    cursor: pointer;
+}
+footer {
+    position: relative;
+    background: var(--background);
+    padding:2rem 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow:column nowrap;
+    text-align: center;
+    font-size: small;
+    gap:2px;
+    color:var(--muted);
+    font-weight: 500;
+}
+footer a {
+    text-decoration: none;
+    color:var(--primary);
+    transition: 0.1s;
+}
+footer a:hover {
+    color:var(--primary-hover);
 }
 .btn {
     display:inline-flex;
@@ -72,7 +106,7 @@ button {
 }
 .hero {
     width:100%;
-    height:calc(100svh + 21px + 100px);
+    height:calc(100svh + 21px);
     position:relative;
     color:#fff;
     display:flex;
@@ -80,7 +114,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    padding-bottom: 110px;
+    padding-bottom: 20px;
     background:var(--primary)
 }
 #hero-bg {
@@ -129,8 +163,7 @@ button {
     padding:8svh 5vw;
     isolation:isolate;
 }
-.editor-preview::before,
-.editor-preview::after {
+.editor-preview::before, .editor-preview::after, footer::before {
     --editor-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%201200%2040' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f8f5' d='M0%200H1200V20C1100%2020%201100%200%201000%200S900%2020%20800%2020S700%200%20600%200S500%2020%20400%2020S300%200%20200%200S100%2020%200%2020Z'/%3E%3C/svg%3E");
     position:absolute;
     content:"";
@@ -526,10 +559,10 @@ section:has(.page-changers) {
     border:1px solid var(--border);
     margin:16px 0;
     color:var(--ink);
+    transition:0.1s;
 }
 .btn.standard:hover {
     background:rgba(0,0,0,.08);
-    border-color:rgba(0,0,0,0.1);
 }
 .editor-preview .scroll-element > .btn.standard:nth-of-type(2) {
     display:none;
@@ -588,6 +621,13 @@ section:has(.page-changers) {
     animation: slideIn-up 0.5s ease-in-out both;
 }
 
+.material-symbols-rounded {
+  font-variation-settings:
+  'FILL' 1,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
 
 @media (min-width: 768px) {
     .hero {
