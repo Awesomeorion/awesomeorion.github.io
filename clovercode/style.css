@@ -14,7 +14,7 @@
     --mint: #8bbb92;
     --border: #dce8e0;
     --surface: #fff;
-    background: #f4f8f5;
+    background: var(--primary);
     font-family: Segoe UI,Arial,sans-serif;
     font-weight: 400;
 }
@@ -25,6 +25,7 @@
 }
 html {
     overflow-x:clip;
+    background:var(--primary);
 }
 body {
     background: #f4f8f5;;
@@ -71,7 +72,8 @@ button {
 }
 .hero {
     width:100%;
-    height:calc(100svh + 21px);
+    min-height:100svh;
+    min-height:100dvh;
     position:relative;
     color:#fff;
     display:flex;
@@ -79,6 +81,7 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     background:var(--primary)
 }
 #hero-bg {
