@@ -6,6 +6,7 @@
         <title></title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
         <link rel="stylesheet" href="style.css">
         <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     </head>
@@ -72,36 +73,89 @@
                 <h2 class="editor scroll-element up">Discover our community</h2>
                 <p class="editor scroll-element up">Explore what other learners are creating, find inspiration in their projects, and get to know the people sharing ideas on clovercode.</p>
             </div>
-            <div class="page-changers">
-                <div class="editor scroll-element up">
+            <div class="page-slider swiper" role="region" aria-roledescription="carousel" aria-label="Community resources">
+                <div class="page-changers swiper-wrapper">
+                    <div class="swiper-slide editor scroll-element up">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A quiet study space with bookshelves" loading="lazy">
+                        </div>
+                        <h2>Welcome back</h2>
+                        <p>Pick up where you left off and keep creating with the clovercode community.</p>
+                        <button onclick="location.href='login.html'">Log In</button>
+                    </div>
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Close-up of a computer circuit board" loading="lazy">
+                    </div>
                     <h2>Explore user-made projects</h2>
                     <p>Discover and contribute to projects created by the community.</p>
                     <button>Browse Projects</button>
                 </div>
-                <div class="editor scroll-element up">
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Learners collaborating around a table" loading="lazy">
+                    </div>
                     <h2>Contribute your knowledge</h2>
                     <p>Share your knowledge and help others learn.</p>
                     <button>Create Program</button>
                 </div>
-                <div class="editor scroll-element up">
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Laptop displaying a code editor" loading="lazy">
+                    </div>
                     <h2>Preserve the community</h2>
                     <p>Help keep open computer science resources available for everyone.</p>
                     <button>Learn More</button>
                 </div>
-                <div class="editor scroll-element up">
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="People collaborating around a table" loading="lazy">
+                    </div>
+                    <h2>Make something together</h2>
+                    <p>Create an account to save projects, share ideas, and learn with others.</p>
+                    <button onclick="location.href='login.html'">Sign Up</button>
+                </div>
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A group of friends spending time together" loading="lazy">
+                    </div>
                     <h2>Join our Discord</h2>
                     <p>Meet fellow learners, share projects, and get help from the clovercode community.</p>
                     <button onclick="location.href='https://discord.gg/NuDj8RXNS'">Join our Discord</button>
                 </div>
-                <div class="editor scroll-element up">
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Code visible on a computer screen" loading="lazy">
+                    </div>
                     <h2>Explore the GitHub project</h2>
                     <p>Browse the source code, follow development, and contribute ideas to the project.</p>
                     <button onclick="location.href='https://github.com/Arrow-programming/KACP-Alternative-WIP'">View GitHub</button>
                 </div>
-                <div class="editor scroll-element up">
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A learner studying on a laptop" loading="lazy">
+                    </div>
                     <h2>Start learning to code</h2>
                     <p>Build your computer science foundations with interactive lessons and hands-on practice.</p>
                     <button onclick="location.href='https://www.khanacademy.org/computing'">Learn to Code</button>
+                </div>
+                <div class="swiper-slide editor scroll-element up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A student working on a learning activity" loading="lazy">
+                    </div>
+                    <h2>Khan Academy update</h2>
+                    <p>Read about the updated practice experience and retirement of social features.</p>
+                    <button onclick="location.href='https://support.khanacademy.org/hc/en-us/articles/50921910588557-An-updated-practice-experience-and-retiring-our-social-features'">Read the update</button>
+                </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous slides">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <div class="slider-dots swiper-pagination" aria-label="Choose a slide group"></div>
+                    <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next slides">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -217,5 +271,7 @@
         checkScroll();
         document.addEventListener('scroll', checkScroll);
         </script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <script src="slider.js"></script>
     </body>
 </html>
