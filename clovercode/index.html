@@ -16,7 +16,7 @@
                 <p>A fresh home for the Khan Academy computer science community, with hands-on projects, peer learning, and a community that keeps creating together.</p>
                 <div class="buttons">
                     <button class="btn secondary" onclick="location.href='login.html'">Log in</button>
-                    or
+                    <span>or</span>
                     <button class="btn primary" onclick="location.href='login.html'">Sign Up</button>
                 </div>
                 <div class="orbs">
@@ -36,14 +36,14 @@
         <section class="editor-preview">
             <div class="header">
                 <div>
-                    <h2 id="editor-preview-title">A Quality Code Editor, At Your Fingertips</h2>
-                    <p>Use clovercode's code editor to write and preview HTML, CSS, and JavaScript in real time. Experiment freely, see your changes instantly, and build interactive projects as you learn and practice your skills alongside other learners, whether you're trying your first lines of code or polishing a larger idea to share with the community.</p>
-                    <div>
+                    <h2 id="editor-preview-title"  class="scroll-element left">A Quality Code Editor, At Your Fingertips</h2>
+                    <p class="scroll-element left">Use clovercode's code editor to write and preview HTML, CSS, and JavaScript in real time. Experiment freely, see your changes instantly, and build interactive projects as you learn and practice your skills alongside other learners, whether you're trying your first lines of code or polishing a larger idea to share with the community.</p>
+                    <div class="scroll-element left">
                         <button class="btn standard" onclick="">Create New Program</button>
                         <button class="btn standard" onclick="">Browse Projects</button>
                     </div>
                 </div>
-                <div class="stats-section">
+                <div class="stats-section scroll-element left">
                     <div>
                         <h2>500+</h2>
                         <p>Projects</p>
@@ -58,7 +58,7 @@
                     </div>
                 </div>
             </div>
-            <div class="editor">
+            <div class="editor scroll-element right">
                 <div class="editor-pane">
                     <div id="code-editor" aria-label="HTML code editor"></div>
                 </div>
@@ -71,39 +71,39 @@
         <br/>
         <section class="dark">
             <div class="explore-header">
-                <h2>Discover our community</h2>
-                <p>Explore what other learners are creating, find inspiration in their projects, and get to know the people sharing ideas on clovercode.</p>
+                <h2 class="editor scroll-element up">Discover our community</h2>
+                <p class="editor scroll-element up">Explore what other learners are creating, find inspiration in their projects, and get to know the people sharing ideas on clovercode.</p>
             </div>
             <div class="page-changers">
-                <div>
+                <div class="editor scroll-element up">
                     <h2>Explore user-made projects</h2>
                     <p>Discover and contribute to projects created by the community.</p>
                     <button>Browse Projects</button>
                 </div>
-                <div>
+                <div class="editor scroll-element up">
                     <h2>Contribute your knowledge</h2>
                     <p>Share your knowledge and help others learn.</p>
                     <button>Create Program</button>
                 </div>
-                <div>
+                <div class="editor scroll-element up">
                     <h2>Preserve the community</h2>
                     <p>Help keep open computer science resources available for everyone.</p>
                     <button>Learn More</button>
                 </div>
-                <div>
-                    <h2>Explore user-made projects</h2>
-                    <p>Discover and contribute to projects created by the community.</p>
-                    <button>Browse Projects</button>
+                <div class="editor scroll-element up">
+                    <h2>Join our Discord</h2>
+                    <p>Meet fellow learners, share projects, and get help from the clovercode community.</p>
+                    <button onclick="location.href='https://discord.gg/NuDj8RXNS'">Join our Discord</button>
                 </div>
-                <div>
-                    <h2>Contribute your knowledge</h2>
-                    <p>Share your knowledge and help others learn.</p>
-                    <button>Create Program</button>
+                <div class="editor scroll-element up">
+                    <h2>Explore the GitHub project</h2>
+                    <p>Browse the source code, follow development, and contribute ideas to the project.</p>
+                    <button onclick="location.href='https://github.com/Arrow-programming/KACP-Alternative-WIP'">View GitHub</button>
                 </div>
-                <div>
-                    <h2>Preserve the community</h2>
-                    <p>Help keep open computer science resources available for everyone.</p>
-                    <button>Learn More</button>
+                <div class="editor scroll-element up">
+                    <h2>Start learning to code</h2>
+                    <p>Build your computer science foundations with interactive lessons and hands-on practice.</p>
+                    <button onclick="location.href='https://www.khanacademy.org/computing'">Learn to Code</button>
                 </div>
             </div>
         </section>
@@ -203,6 +203,21 @@
                 }
             }
         });
+        </script>
+        <script>
+            function checkScroll() {
+            var scrollElements = document.querySelectorAll('.scroll-element');
+        
+            scrollElements.forEach(function(element) {
+                if (element.getBoundingClientRect().top < window.innerHeight) {
+                    element.classList.add('scrolled');
+                } else {
+                    element.classList.remove('scrolled');
+                }
+            });
+        }
+        checkScroll();
+        document.addEventListener('scroll', checkScroll);
         </script>
     </body>
 </html>
