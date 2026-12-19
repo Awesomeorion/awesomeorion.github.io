@@ -28,6 +28,7 @@ body {
     color: var(--ink);
     font-family: Segoe UI,Arial,sans-serif;
     font-weight: 400;
+    overflow-x: hidden;
 }
 button {
     font-family:"Google Sans Flex",Arial,sans-serif;
@@ -54,7 +55,8 @@ button {
 .logo {
     font-family: 'Zen Dots', cursive;
     text-transform: lowercase;
-    animation:logo-glow 3.5s ease-in-out infinite alternate;
+    opacity: 0;
+    animation:logo-glow 3.5s ease-in-out infinite alternate, slideIn-up 0.6s forwards 0.6s;
 }
 @keyframes logo-glow {
     from {
@@ -74,13 +76,16 @@ button {
     align-items:center;
     text-align:center;
     flex-direction:column;
-    background: linear-gradient(to bottom,rgba(0, 163, 131, 0.2) 15%,rgba(0,0,0,0.9)),url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fthumbnails%2F071%2F040%2F215%2Fsmall_2x%2Fgreen-clovers-shining-under-soft-light-in-a-tranquil-forest-setting-during-early-morning-hours-free-photo.jpeg&f=1&nofb=1&ipt=03caea942df2ad3c787bde692b48c3c4a778be5c0959a98a9ffa9d1c34073049&ipo=images&kp=1") no-repeat center/cover;
+    background:var(--primary)
 }
 #hero-bg {
     position:absolute;
     inset:0;
     z-index:0;
     pointer-events:none;
+    opacity:0;
+    animation:slideIn-up 0.5s forwards 0.2s;
+    background: linear-gradient(to bottom,rgba(0, 163, 131, 0.2) 15%,rgba(0,0,0,0.9)),url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fthumbnails%2F071%2F040%2F215%2Fsmall_2x%2Fgreen-clovers-shining-under-soft-light-in-a-tranquil-forest-setting-during-early-morning-hours-free-photo.jpeg&f=1&nofb=1&ipt=03caea942df2ad3c787bde692b48c3c4a778be5c0959a98a9ffa9d1c34073049&ipo=images&kp=1") no-repeat center/cover;
 }
 .stats-section {
     height:150px;
@@ -96,7 +101,6 @@ button {
     padding:0 30px;
     border-radius: 0 100px 100px 0;
     padding-left:5vw;
-
 }
 .stats-section div {
     text-align:center;
@@ -189,6 +193,12 @@ button {
 .content p {
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     margin-bottom: 2rem;
+    opacity:0;
+    animation:slideIn-up 0.7s forwards 1s;
+}
+.content span {
+    opacity:0;
+    animation:slideIn-up 0.8s forwards 1.4s;
 }
 .content .buttons {
     display: flex;
@@ -219,7 +229,7 @@ button {
     font-size:.72rem;
     font-weight:600;
     box-shadow:0 8px 24px rgba(0, 0, 0, .28), inset 0 1px 8px rgba(255, 255, 255, .22);
-    animation:orb-float 20s ease-in-out infinite;
+    animation:orb-float 20s ease-in-out infinite, fade-in 0.7s ease 3s both;
     transition:transform .2s ease, box-shadow .2s ease;
     pointer-events:auto;
 }
@@ -242,7 +252,7 @@ button {
     --drift-x:40px;
     --drift-y:-30px;
     background: #5865f2;
-    animation-delay:-.8s;
+    animation-delay:-.8s, 3s;
 }
 .khan {
     left:5%;
@@ -250,7 +260,7 @@ button {
     --drift-x:-30px;
     --drift-y:-40px;
     background: #69cf9b;
-    animation-delay:-2.1s;
+    animation-delay:-2.1s, 3s;
 }
 .github {
     right:8%;
@@ -258,7 +268,7 @@ button {
     --drift-x:30px;
     --drift-y:-40px;
     background:#24292f;
-    animation-delay:-1.4s;
+    animation-delay:-1.4s, 3s;
 }
 @keyframes orb-float {
     0%, 100% { 
@@ -274,6 +284,14 @@ button {
         translate:calc(var(--drift-x) * -.4) calc(var(--drift-y) * .4);
     }
 }
+@keyframes fade-in {
+    from { 
+        opacity:0; 
+    }
+    to { 
+        opacity:1; 
+    }
+}
 
 .content .btn {
     width:170px;
@@ -282,21 +300,27 @@ button {
     background: var(--primary);
     color: #fff;
     box-shadow:0 4px 12px rgba(0, 0, 0, .2);
+    transition: all 0.2s;
+    opacity: 0;
+    animation:slideIn-right 1s forwards 1.8s;
 }
 .btn.primary:hover {
     background:var(--primary-hover);
     box-shadow:0 6px 16px rgba(0, 0, 0, .28);
-    transform:translateY(-2px);
+    margin-top:-3px;
 }
 .btn.secondary {
     border-width: 2px;
     border-color:rgba(255, 255, 255, .2);
     background:rgba(255, 255, 255, .1);
     color:#fff;
+    transition: all 0.2s;
+    opacity: 0;
+    animation:slideIn-left 1s forwards 1.8s;
 }
 .btn.secondary:hover {
     background:var(--ink);
-    transform:translateY(-2px);
+    margin-top:-3px;
 }
 section:has(.page-changers) {
     padding:5svh 20px;
@@ -322,11 +346,11 @@ section:has(.page-changers) {
     border-radius: 8px;
     border: 1px solid var(--border);
     box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .page-changers div:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+    border-color:var(--primary);
+    box-shadow:0 6px 20px rgba(0, 0, 0, .24);
 }
 .page-changers h2 {
     margin-bottom: 8px;
@@ -373,6 +397,59 @@ section:has(.page-changers) {
 }
 .btn.standard:hover {
     border-color:rgba(0,0,0,0.2);
+}
+
+@keyframes slideIn-left{
+    from{
+        -webkit-transform: translateX(-100px);
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to{
+        -webkit-transform: translateX(0);
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes slideIn-right{
+    from{
+        -webkit-transform: translateX(100px);
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to{
+        -webkit-transform: translateX(0);
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes slideIn-up{
+    from{
+        -webkit-transform: translateY(35px);
+        transform: translateY(35px);
+        opacity:0;
+    }
+    to{
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.scroll-element{
+    opacity: 0;
+    transition: 0.5s opacity;
+}
+.scrolled{
+    opacity: 1;
+}
+.scrolled.left{
+    animation: slideIn-left 0.5s ease-in-out both;
+}
+.scrolled.right{
+    animation: slideIn-right 0.5s ease-in-out both;
+}
+.scrolled.up{
+    animation: slideIn-up 0.5s ease-in-out both;
 }
 
 @media (min-width: 768px) {
