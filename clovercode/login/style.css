@@ -120,7 +120,8 @@ body {
     border-radius: 4px;
     box-sizing: border-box;
     outline:2px solid transparent;
-    outline-offset: 2px;;
+    outline-offset: 2px;
+    transition:0.3s;
 }
 .text-box input:focus, .text-box input:hover {
     outline-color: var(--primary);
