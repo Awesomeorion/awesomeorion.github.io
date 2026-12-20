@@ -35,7 +35,6 @@ body {
     align-items: center;
     justify-content: center;
     height:100svh;
-    overflow-x:hidden;
 }
 
 .flex-column {
@@ -51,7 +50,7 @@ body {
 }
 
 #login-container {
-    width: clamp(calc(6rem + 360px + 4rem),70%,900px);
+    width: calc(6rem + 360px + 4rem);
     margin: auto;
     padding: 2rem;
     background: linear-gradient(340deg,var(--mint),rgb(183, 168, 0));
@@ -75,22 +74,21 @@ body {
 .inner::before {
     position: absolute;
     content:"";
+    
 }
 .forms {
     display:flex;
     align-items: center;
     justify-content: space-between;
     overflow:hidden;
-    padding:0;
+    padding: 3rem;
     height:100%;
-    position:relative;
-    left:50%;
-    width:min(200%, 2000px);
-    transform:translateX(-25%);
+    width:200%;
+    transform:translateX(0);
     transition:transform .4s ease;
 }
 .forms.show-signup {
-    transform:translateX(-75%);
+    transform:translateX(-50%);
 }
 .inner h3 {
     font-family:"Zen Dots",sans-serif;
@@ -101,18 +99,13 @@ body {
     text-transform: uppercase;
 }
 .left, .right {
-    flex:0 0 50%;
     width:50%;
-    padding:3rem;
 }
 .forms .form {
     width: 100%;
 }
-@media(min-width:780px) {
-    .forms .form {
-        width: 100%;
-        padding:0 10vw;
-    }
+.right .form {
+    align-items: flex-end;
 }
 .text-box {
     margin:10px 0;
@@ -200,8 +193,7 @@ body {
 
 .divider {
     position: relative;
-    flex:0 0 0;
-    width:0;
+    width:70%;
     height:100%;
     /* background:url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpngimg.com%2Fuploads%2Flaptop%2Flaptop_PNG101817.png&f=1&nofb=1&ipt=8d410f3b88f15955f77964db650ae8ef1d4b4abcf7b6ad26c6203a6798a5b0fa&ipo=images") no-repeat center/cover; */
 }
