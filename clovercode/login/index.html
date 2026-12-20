@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="login-container">
+            <div class="inner">
+                <div class="forms">
+                    <div class="left flex-column">
+                        <h3>clovercode</h3>
+                        <h2>Welcome Back</h2>
+                        <form action="#" method="POST" class="form flex-column">
+                            <div class="text-box flex-column">
+                                <label for="username">Username</label>
+                                <input id="login-username" spellcheck="false" autocorrect="off" type="text" autocomplete="off" placeholder="Username" required />
+                            </div>
+                            <div class="text-box flex-column">
+                                <label for="password">Password</label>
+                                <input id="login-password" spellcheck="false" autocorrect="off" type="password" autocomplete="off" placeholder="Password" required />
+                            </div> 
+                            <input id="login-submit" type="submit" value="Log In"/>
+                        </form>
+                        <div class="flex-column">
+                            <p class="line">Or</p>
+                            <div class="flex-row btns">
+                                <button class="flex-row">
+                                    <img src="https://cdn.simpleicons.org/github/000000" alt="github logo"/>
+                                    <p>Log in<br/>with GitHub</p>
+                                </button>
+                                <button class="flex-row">
+                                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fc%2Fc1%2FGoogle_%2522G%2522_logo.svg%2F3840px-Google_%2522G%2522_logo.svg.png&f=1&nofb=1&ipt=188cde6c3b2fdc642030d86f4f0b521faa4c9c4668fc939d18a7cc878efee324&ipo=images" alt="google logo"/>
+                                    <p>Log in<br/>with Google</p>
+                                </button>
+                            </div>
+                            <p>Don't have an account? <a href="javascript:switchSides()">Sign up</a></p>
+                        </div>
+                    </div>
+                    <div class="divider">
+                            
+                    </div>
+                    <div class="right flex-column">
+                        <h3>clovercode</h3>
+                        <h2>Get Started</h2>
+                        <form action="#" method="POST" class="form flex-column">
+                            <div class="text-box flex-column">
+                                <label for="signup-username">Username</label>
+                                <input id="signup-username" spellcheck="false" autocorrect="off" type="text" autocomplete="off" placeholder="Username" required />
+                            </div>
+                            <div class="text-box flex-column">
+                                <label for="signup-password">Password</label>
+                                <input id="signup-password" spellcheck="false" autocorrect="off" type="password" autocomplete="off" placeholder="Password" required />
+                            </div> 
+                            <div class="text-box flex-column">
+                                <label for="signup-email">Email Adress</label>
+                                <input id="signup-email" spellcheck="false" autocorrect="off" type="email" autocomplete="off" placeholder="Enter your email adress" required />
+                            </div>
+                            <input id="signup-submit" type="submit" value="Create Account">
+                        </form>
+                        <div class="flex-column">
+                            <p class="line">Or</p>
+                            <div class="flex-row btns">
+                                <button class="flex-row">
+                                    <img src="https://cdn.simpleicons.org/github/000000" alt="github logo"/>
+                                    <p>Sign Up<br/>with GitHub</p>
+                                </button>
+                                <button class="flex-row">
+                                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fc%2Fc1%2FGoogle_%2522G%2522_logo.svg%2F3840px-Google_%2522G%2522_logo.svg.png&f=1&nofb=1&ipt=188cde6c3b2fdc642030d86f4f0b521faa4c9c4668fc939d18a7cc878efee324&ipo=images" alt="google logo"/>
+                                    <p>Sign Up<br/>with Google</p>
+                                </button>
+                            </div>
+                            <p>Already have an account? <a href="javascript:switchSides()">Log in</a></p>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+
+        <script>
+            const forms = document.querySelector('.forms');
+
+            function switchSides() {
+                forms.classList.toggle('show-signup');
+            }
+        </script>
+    </body>
+</html>
