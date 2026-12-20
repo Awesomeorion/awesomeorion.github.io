@@ -55,6 +55,7 @@
 html {
     overflow-x:clip;
     background:var(--background);
+    transition: background 0.3s, color 0.3s;
 }
 body {
     background: var(--background);
