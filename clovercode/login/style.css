@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Zen+Dots&display=swap');
+
+:root {
+    color: #092328;
+    font-synthesis: none;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    --ink: #092328;
+    --muted: #58716c;
+    --primary: #2a835f;
+    --primary-hover: #12544f;
+    --mint: #8bbb92;
+    --border: rgba(0,0,0,0.1);
+    --surface: #fff;
+    --background: #f4f8f5;
+    --bold:#000;
+    --light:rgba(0,0,0,0.2);
+    --lighter:rgba(0, 0, 0, 0.05);
+    font-family: Segoe UI,Arial,sans-serif;
+    font-weight: 400;
+    --overlay:linear-gradient(0deg, rgba(0, 0, 0, 0));
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+body {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    height:100svh;
+    overflow-x:hidden;
+}
+
+.flex-column {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow:column nowrap;
+}
+.flex-row {
+    display:flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#login-container {
+    width: clamp(calc(6rem + 360px + 4rem),70%,900px);
+    margin: auto;
+    padding: 2rem;
+    background: linear-gradient(340deg,var(--mint),rgb(183, 168, 0));
+    font-family: "Google Sans Flex", Arial, sans-serif;
+    color: var(--ink);
+    border-radius: 16px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.3);
+    border:1px solid var(--light);
+}
+.inner {
+    position:relative;
+    background:rgba(255,255,255);
+    border:1px solid var(--lighter);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    height:100%;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+.inner::before {
+    position: absolute;
+    content:"";
+}
+.forms {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow:hidden;
+    padding:0;
+    height:100%;
+    position:relative;
+    left:50%;
+    width:min(200%, 2000px);
+    transform:translateX(-25%);
+    transition:transform .4s ease;
+}
+.forms.show-signup {
+    transform:translateX(-75%);
+}
+.inner h3 {
+    font-family:"Zen Dots",sans-serif;
+}
+.inner h2 {
+    font-size:2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.left, .right {
+    flex:0 0 50%;
+    width:50%;
+    padding:3rem;
+}
+.forms .form {
+    width: 100%;
+}
+@media(min-width:780px) {
+    .forms .form {
+        width: 100%;
+        padding:0 10vw;
+    }
+}
+.text-box {
+    margin:10px 0;
+    gap:8px;
+    width:100%;
+}
+.text-box input {
+    position:relative;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.text-box label {
+    align-self: flex-start;
+}
+
+.form input[type="submit"] {
+    background:var(--primary);
+    width:100%;
+    margin:5px 0 20px;
+    padding:14px 0;
+    border:2px solid var(--border);
+    border-radius:8px;
+    color:var(--ink);
+    cursor:pointer;
+    font-family: "Google Sans Flex";
+    font-weight: 500;
+    color:#fff;
+    outline:2px solid #fff;
+    transition:0.2s;
+    outline-offset:2px;
+}
+.form input[type="submit"]:hover {
+    background: var(--primary-hover);
+    outline-color: var(--primary-hover);
+}
+
+.forms .line {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    width:100%;
+    font-size: small;
+}
+.forms .line::before, .forms .line::after {
+    content: "";
+    flex: 1;
+    border-top: 3px solid var(--lighter);
+    border-radius:10px;
+    margin: 0 10px;
+}
+
+.forms .btns {
+    margin:15px 0;
+    justify-content: space-between;
+}
+.forms .btns button {
+    align-items: center;
+    margin-right:5px;
+    background:var(--surface);
+    cursor: pointer;
+    height:60px;
+    width:175px;
+    border-radius:12px;
+    border:1px solid var(--light);
+    padding-left:20px;
+    text-align: left;
+    gap:8px;
+    font-family: "Google Sans Flex";
+    font-weight: 500;
+    transition:0.1s;
+}
+.forms .btns button:hover {
+    background:var(--lighter);
+}
+.forms .btns button p {
+    margin-top:4px;
+    line-height: 15px;
+}
+.forms button img {
+    width:30px;
+}
+
+.divider {
+    position: relative;
+    flex:0 0 0;
+    width:0;
+    height:100%;
+    /* background:url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpngimg.com%2Fuploads%2Flaptop%2Flaptop_PNG101817.png&f=1&nofb=1&ipt=8d410f3b88f15955f77964db650ae8ef1d4b4abcf7b6ad26c6203a6798a5b0fa&ipo=images") no-repeat center/cover; */
+}
