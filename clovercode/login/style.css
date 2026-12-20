@@ -115,10 +115,15 @@ body {
 .text-box input {
     position:relative;
     width: 100%;
-    padding: 10px;
+    padding: 10px 0 10px 15px;
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
+    outline:2px solid transparent;
+    outline-offset: 2px;;
+}
+.text-box input:focus, .text-box input:hover {
+    outline-color: var(--primary);
 }
 .text-box label {
     align-self: flex-start;
