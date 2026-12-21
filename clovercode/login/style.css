@@ -35,6 +35,8 @@ body {
     align-items: center;
     justify-content: center;
     height:100svh;
+    overflow-x:hidden;
+    background:var(--background);
 }
 
 .flex-column {
@@ -50,31 +52,42 @@ body {
 }
 
 #login-container {
-    width: calc(6rem + 360px + 4rem);
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
     margin: auto;
     padding: 2rem;
-    background: linear-gradient(340deg,var(--mint),rgb(183, 168, 0));
+    background: var(--background);
     font-family: "Google Sans Flex", Arial, sans-serif;
     color: var(--ink);
     border-radius: 16px;
-    box-shadow:inset 0 0 10px rgba(0,0,0,0.3);
-    border:1px solid var(--light);
+}
+@media(min-width:780px) {
+    #login-container {
+        background:url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpaperaccess.com%2Ffull%2F5576987.jpg&f=1&nofb=1&ipt=a812b327bacd45635253475e223d2c8cdbaf15ee4948f9c1665f318e720de1a2&ipo=images") no-repeat center/cover;
+        box-shadow:inset 0 0 10px rgba(0,0,0,0.3);
+        border:1px solid var(--light);
+    }
+    .inner {
+        box-shadow:0 0 10px rgba(0,0,0,0.3);
+        border:1px solid var(--lighter);
+    }
 }
 .inner {
     position:relative;
-    background:rgba(255,255,255);
-    border:1px solid var(--lighter);
-    backdrop-filter: blur(10px);
+    background:var(--background);
+    backdrop-filter: blur(5px);
     border-radius: 16px;
     height:100%;
     overflow:hidden;
-    box-shadow:0 0 10px rgba(0,0,0,0.3);
     transition:0.4s;
+    max-width: calc(2rem + 550px + 4rem);
+    min-width: calc(2rem + 360px + 4rem);
 }
 .inner::before {
     position: absolute;
     content:"";
-    
 }
 .forms {
     display:flex;
@@ -82,8 +95,9 @@ body {
     justify-content: space-between;
     overflow:hidden;
     padding: 3rem;
+    gap:6rem;
     height:100%;
-    width:200%;
+    width:calc(200%);
     transform:translateX(0);
     transition:transform .4s ease;
 }
