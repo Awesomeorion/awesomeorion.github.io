@@ -192,7 +192,7 @@ body {
 }
 .forms .btns button p {
     margin-top:4px;
-    line-height: 15px;
+    font-size:small;
 }
 .forms button img {
     width:30px;
